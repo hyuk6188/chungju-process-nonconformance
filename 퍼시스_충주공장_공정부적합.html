@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>㈜퍼시스 충주공장 공정부적합 현황</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.5.0/tabler-icons.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:#f4f5f7;min-height:100vh}
+.app{display:flex;flex-direction:column;max-width:720px;margin:0 auto;background:#f4f5f7;min-height:100vh}
+.gnb{background:#1F3864;display:flex;align-items:center;padding:0 4px;position:sticky;top:0;z-index:100}
+.gnb-title{font-size:13px;font-weight:500;color:#fff;padding:12px 14px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gnb-btn{padding:12px 14px;font-size:13px;font-weight:500;color:rgba(255,255,255,.6);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;user-select:none}
+.gnb-btn.on{color:#fff;border-bottom-color:#fff}
+.page{display:none;flex-direction:column;gap:14px;padding:14px}
+.page.on{display:flex}
+.card{background:#fff;border:0.5px solid #e0e0e0;border-radius:12px;padding:14px 16px}
+.ct{font-size:12px;font-weight:500;color:#666;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.ct i{font-size:15px;margin-right:5px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.fl{display:flex;flex-direction:column;gap:4px}
+.fl label{font-size:11px;color:#888}
+.fl input,.fl select,.fl textarea{font-size:13px;padding:7px 10px;border-radius:8px;border:0.5px solid #ccc;background:#fff;color:#1a1a1a;width:100%;font-family:'Noto Sans KR',sans-serif}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:none;border-color:#1F3864}
+.fl textarea{resize:vertical;min-height:52px}
+.dt{width:100%;border-collapse:collapse;font-size:12px}
+.dt th{font-size:11px;font-weight:500;color:#888;padding:7px 6px;border-bottom:0.5px solid #eee;text-align:left}
+.dt td{padding:6px 4px;border-bottom:0.5px solid #f0f0f0;vertical-align:middle}
+.dt tr:last-child td{border-bottom:none}
+.dt input[type=number]{width:84px;font-size:12px;padding:5px 8px;border-radius:6px;border:0.5px solid #ccc;background:#fff;color:#1a1a1a;text-align:right;font-family:'Noto Sans KR',sans-serif}
+.rc{font-size:11px;font-weight:500}
+.rd{color:#C00000}.rw{color:#9C5700}.ro{color:#217346}
+.krow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kc{background:#f7f8fa;border-radius:8px;padding:10px 12px}
+.kl{font-size:11px;color:#888;margin-bottom:3px}
+.kv{font-size:18px;font-weight:700}
+.ks{font-size:11px;color:#888;margin-top:2px}
+.btn-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.btn-p{background:#1F3864;color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:500;font-family:'Noto Sans KR',sans-serif;cursor:pointer;display:flex;align-items:center;gap:5px}
+.btn-p:active{opacity:.85}
+.btn-s{background:#fff;color:#1a1a1a;border:0.5px solid #ccc;border-radius:8px;padding:9px 14px;font-size:13px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;display:flex;align-items:center;gap:5px}
+.btn-s:active{background:#f0f0f0}
+.tab2{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#eef0f3;border-radius:8px;padding:3px}
+.t2{padding:8px 0;text-align:center;font-size:12px;font-weight:500;color:#888;border-radius:6px;cursor:pointer;user-select:none}
+.t2.on{background:#fff;color:#1a1a1a;border:0.5px solid #e0e0e0;font-weight:700}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.nav-b{background:#fff;border:0.5px solid #ccc;border-radius:6px;padding:5px 13px;font-size:18px;color:#555;cursor:pointer;line-height:1}
+.nav-b:active{background:#f0f0f0}
+.pl{font-size:13px;font-weight:500;color:#1a1a1a}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.legend span{display:flex;align-items:center;gap:4px;font-size:11px;color:#888}
+.bw{height:4px;background:#eee;border-radius:2px;overflow:hidden;margin-top:3px}
+.bf{height:100%;border-radius:2px}
+.sample-badge{font-size:11px;background:#FFF3CD;color:#856404;padding:2px 8px;border-radius:4px;font-weight:500}
+.ht{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.ht th{font-size:11px;font-weight:500;color:#888;padding:6px 8px;border-bottom:0.5px solid #eee;text-align:left}
+.ht td{padding:7px 8px;border-bottom:0.5px solid #f0f0f0;color:#1a1a1a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ht tr:last-child td{border-bottom:none}
+.ht tbody tr:hover td{background:#f9f9f9}
+.del{background:none;border:none;cursor:pointer;color:#bbb;padding:2px 4px}
+.del:hover{color:#C00000}
+.empty{text-align:center;padding:24px;font-size:13px;color:#bbb}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1F3864;color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;z-index:999}
+.toast.show{opacity:1}
+.issue-list{display:flex;flex-direction:column;gap:6px}
+.issue-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:8px;border:0.5px solid #e8e8e8;background:#fff}
+.issue-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.dot-r{background:#C00000}.dot-y{background:#E26B0A}.dot-g{background:#217346}
+.issue-body{flex:1;min-width:0}
+.issue-tag{font-size:10px;font-weight:700;margin-bottom:2px}
+.tag-r{color:#C00000}.tag-y{color:#9C5700}.tag-g{color:#217346}
+.issue-text{font-size:12px;color:#333;line-height:1.55}
+.issue-empty{font-size:12px;color:#bbb;text-align:center;padding:16px 0}
+.issue-form{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:10px;border-top:0.5px solid #eee}
+.issue-form-row{display:grid;grid-template-columns:100px 1fr 72px;gap:8px;align-items:start}
+.issue-add-btn{background:#1F3864;color:#fff;border:none;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:500;font-family:'Noto Sans KR',sans-serif;cursor:pointer;white-space:nowrap;align-self:flex-end}
+.issue-del{background:none;border:none;cursor:pointer;color:#bbb;font-size:13px;padding:2px 4px;flex-shrink:0}
+.issue-del:hover{color:#C00000}
+@media(max-width:480px){
+  .gnb-title{font-size:12px;padding:11px 10px}
+  .gnb-btn{padding:11px 10px;font-size:12px}
+  .krow{grid-template-columns:repeat(2,1fr)}
+  .kv{font-size:16px}
+  .issue-form-row{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+  .issue-add-btn{grid-column:1/3}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="gnb">
+  <span class="gnb-title">㈜퍼시스 충주공장 공정부적합 현황</span>
+  <div class="gnb-btn" id="gnb-input" onclick="gotoPage('input')"><i class="ti ti-edit"></i>입력</div>
+  <div class="gnb-btn on" id="gnb-dash" onclick="gotoPage('dash')"><i class="ti ti-chart-bar"></i>대시보드</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<div id="page-input" class="page">
+  <div class="card">
+    <div class="ct"><span><i class="ti ti-calendar"></i>기본 정보</span></div>
+    <div class="fg">
+      <div class="fl"><label>보고일자</label><input type="date" id="f-date"></div>
+      <div class="fl"><label>공장 / 라인</label><input type="text" id="f-line" placeholder="예) 충주공장 A라인"></div>
+      <div class="fl"><label>작성자</label><input type="text" id="f-author" placeholder="성명"></div>
+      <div class="fl"><label>목표 부적합률 (%)</label><input type="number" id="f-target" value="2" min="0" step="0.1"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-git-branch"></i>공정별 수량 입력</div>
+    <table class="dt">
+      <thead><tr><th>공정</th><th>생산수량</th><th>부적합수량</th><th>불량률</th></tr></thead>
+      <tbody id="dtbody"></tbody>
+      <tfoot><tr>
+        <td style="font-size:12px;font-weight:700;color:#1a1a1a">합계</td>
+        <td><span id="tp" style="font-size:12px;font-weight:700">—</span></td>
+        <td><span id="td_" style="font-size:12px;font-weight:700">—</span></td>
+        <td><span id="tr_" class="rc">—</span></td>
+      </tr></tfoot>
+    </table>
+  </div>
+  <div class="krow">
+    <div class="kc"><div class="kl">총 생산</div><div class="kv" id="ki-p">—</div></div>
+    <div class="kc"><div class="kl">총 부적합</div><div class="kv" id="ki-d">—</div></div>
+    <div class="kc"><div class="kl">부적합률</div><div class="kv" id="ki-r">—</div></div>
+    <div class="kc"><div class="kl">목표 대비</div><div class="kv" id="ki-v" style="font-size:13px">—</div></div>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-alert-triangle"></i>주요 이슈 입력</div>
+    <div class="issue-form">
+      <div class="issue-form-row">
+        <select id="issue-type">
+          <option value="r">🔴 긴급</option>
+          <option value="y">🟡 모니터링</option>
+          <option value="g">🟢 조치 완료</option>
+        </select>
+        <textarea id="issue-text" placeholder="이슈 내용 입력" rows="2"></textarea>
+        <button class="issue-add-btn" onclick="addIssue()"><i class="ti ti-plus"></i> 추가</button>
+      </div>
+    </div>
+    <div id="pending-issues-wrap"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn-s" onclick="clearForm()"><i class="ti ti-refresh"></i>초기화</button>
+    <button class="btn-p" onclick="saveEntry()"><i class="ti ti-device-floppy"></i>저장 후 대시보드 보기</button>
+  </div>
+  <div class="card">
+    <div class="ct" style="justify-content:space-between">
+      <span><i class="ti ti-database"></i>저장된 데이터 <span id="rcnt" style="font-size:11px;color:#bbb"></span></span>
+      <button class="btn-s" style="font-size:11px;padding:5px 10px" onclick="exportCSV()"><i class="ti ti-download"></i>CSV</button>
+    </div>
+    <div id="hist-wrap"><div class="empty">저장된 데이터가 없습니다.</div></div>
+  </div>
+</div>
+
+<div id="page-dash" class="page on">
+  <div class="tab2">
+    <div class="t2 on" data-t="day" onclick="setDTab('day')">일간</div>
+    <div class="t2" data-t="week" onclick="setDTab('week')">주간</div>
+    <div class="t2" data-t="month" onclick="setDTab('month')">월간</div>
+    <div class="t2" data-t="year" onclick="setDTab('year')">연간</div>
+  </div>
+  <div class="nav">
+    <button class="nav-b" onclick="dnav(-1)">‹</button>
+    <span class="pl" id="d-plbl"></span>
+    <button class="nav-b" onclick="dnav(1)">›</button>
+  </div>
+  <div class="krow" id="krow-dash"></div>
+  <div class="card">
+    <div class="ct">
+      <span id="d-chart-title">부적합률 추이</span>
+      <span class="sample-badge" id="sample-badge">예시 데이터</span>
+    </div>
+    <div class="legend">
+      <span><span class="lsq" style="background:#C00000"></span>부적합률(%)</span>
+      <span><span class="lsq" style="background:#ccc;border:1px dashed #999"></span>목표(2%)</span>
+    </div>
+    <div style="position:relative;width:100%;height:200px">
+      <canvas id="tChart"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-git-branch"></i>공정별 현황</div>
+    <table class="dt">
+      <thead><tr><th>공정</th><th>생산</th><th>부적합</th><th>불량률</th></tr></thead>
+      <tbody id="d-dbody"></tbody>
+      <tfoot><tr>
+        <td style="font-weight:700;font-size:12px">합계</td>
+        <td><span id="d-tp" style="font-size:12px;font-weight:700">—</span></td>
+        <td><span id="d-td" style="font-size:12px;font-weight:700">—</span></td>
+        <td><span class="rc" id="d-tr">—</span></td>
+      </tr></tfoot>
+    </table>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-alert-triangle"></i>주요 이슈</div>
+    <div class="issue-list" id="d-issue-list">
+      <div class="issue-empty">저장된 이슈가 없습니다.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const PROCS=["원자재","재단","엣지","보링","쪽떨어짐","스크래치","파손","취급","기타"];
+const PW=[0.14,0.13,0.12,0.11,0.13,0.12,0.10,0.09,0.06];
+const TARGET=2.0;
+const STORAGE_KEY='퍼시스_충주_records';
+let records=[], pendingIssues=[], dTab='day', dOff=0, chartInst=null;
+const today=new Date();
+const TAG={r:{label:'긴급',cls:'tag-r',dot:'dot-r'},y:{label:'모니터링',cls:'tag-y',dot:'dot-y'},g:{label:'조치 완료',cls:'tag-g',dot:'dot-g'}};
+
+/* ── localStorage 저장/불러오기 ── */
+function saveToStorage(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(records));}catch(e){}}
+function loadFromStorage(){try{const d=localStorage.getItem(STORAGE_KEY);if(d){records=JSON.parse(d);}}catch(e){}}
+
+/* ── 예시 데이터 (실데이터 없을 때만 사용) ── */
+const DAY_RATES=[3.4,2.8,3.1,1.9,2.2,3.8,2.5,1.7,3.0,2.4,1.8,3.3,2.9,2.1];
+const SI=[[{type:'r',text:'도장 이물질 혼입 — 노즐 불량 추정, 즉시 점검 요망'},{type:'y',text:'재단 치수 편차 3일 연속 초과 — 공구 마모 확인 중'}],[{type:'g',text:'원자재 함수율 초과 — 대체 자재 수급 및 재검사 통과'}],[{type:'r',text:'엣지 본딩 불량 — 접착제 온도 설정 점검 필요'},{type:'y',text:'보링 홀 위치 편차 — 지그 마모 의심'}]];
+function mkDate(ago){const d=new Date(today);d.setDate(d.getDate()-ago);return d.toISOString().slice(0,10);}
+function mkDD(totP,rate){return PROCS.map((_,i)=>{const p=Math.round(totP*PW[i]);return{prod:p,def:Math.round(p*rate/100*(0.7+i*0.08))};});}
+let sampleRecords=[];
+DAY_RATES.forEach((rate,i)=>{const totP=4600+i*40,totD=Math.round(totP*rate/100);sampleRecords.push({date:mkDate(13-i),line:'충주공장 A라인',author:'홍길동',target:TARGET,deptData:mkDD(totP,rate),totP,totD,rate:+(totD/totP*100).toFixed(2),issues:SI[i%SI.length]});});
+sampleRecords.sort((a,b)=>b.date.localeCompare(a.date));
+
+loadFromStorage();
+if(!records.length) records=[...sampleRecords];
+document.getElementById('f-date').value=today.toISOString().slice(0,10);
+
+function gotoPage(p){
+  ['input','dash'].forEach(id=>{document.getElementById('gnb-'+id).classList.toggle('on',id===p);document.getElementById('page-'+id).classList.toggle('on',id===p);});
+  if(p==='dash') renderDash();
+}
+
+/* 이슈 */
+function addIssue(){
+  const type=document.getElementById('issue-type').value;
+  const text=document.getElementById('issue-text').value.trim();
+  if(!text){showToast('이슈 내용을 입력해주세요');return;}
+  pendingIssues.push({type,text});
+  document.getElementById('issue-text').value='';
+  renderPending();showToast('이슈 추가됨');
+}
+function removePending(i){pendingIssues.splice(i,1);renderPending();}
+function renderPending(){
+  const w=document.getElementById('pending-issues-wrap');w.innerHTML='';
+  if(!pendingIssues.length) return;
+  const wrap=document.createElement('div');wrap.style.cssText='display:flex;flex-direction:column;gap:5px;margin-top:8px';
+  pendingIssues.forEach((iss,i)=>{const t=TAG[iss.type];const el=document.createElement('div');el.className='issue-item';el.innerHTML=`<div class="issue-dot ${t.dot}"></div><div class="issue-body"><div class="issue-tag ${t.cls}">${t.label}</div><div class="issue-text">${iss.text}</div></div><button class="issue-del" onclick="removePending(${i})"><i class="ti ti-x"></i></button>`;wrap.appendChild(el);});
+  w.appendChild(wrap);
+}
+
+/* 입력 테이블 */
+const dtbody=document.getElementById('dtbody');
+PROCS.forEach((_,i)=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${PROCS[i]}</td><td><input type="number" min="0" id="p-${i}" placeholder="0" oninput="calcIn()"></td><td><input type="number" min="0" id="d-${i}" placeholder="0" oninput="calcIn()"></td><td><span id="r-${i}" class="rc">—</span></td>`;dtbody.appendChild(tr);});
+
+function calcIn(){
+  const tgt=parseFloat(document.getElementById('f-target').value)||TARGET;
+  let tP=0,tD=0;
+  PROCS.forEach((_,i)=>{
+    const p=parseInt(document.getElementById('p-'+i).value)||0,d=parseInt(document.getElementById('d-'+i).value)||0;
+    tP+=p;tD+=d;
+    const el=document.getElementById('r-'+i);
+    if(p>0){const r=d/p*100;el.textContent=r.toFixed(1)+'%';el.className='rc '+(r>tgt*1.5?'rd':r>tgt?'rw':'ro');}
+    else{el.textContent='—';el.className='rc';}
+  });
+  document.getElementById('tp').textContent=tP?tP.toLocaleString():'—';
+  document.getElementById('td_').textContent=tD?tD.toLocaleString():'—';
+  if(tP>0){
+    const r=tD/tP*100,tgt2=parseFloat(document.getElementById('f-target').value)||TARGET;
+    document.getElementById('tr_').textContent=r.toFixed(2)+'%';
+    document.getElementById('ki-p').textContent=tP.toLocaleString();
+    document.getElementById('ki-d').textContent=tD.toLocaleString();
+    document.getElementById('ki-r').textContent=r.toFixed(2)+'%';
+    document.getElementById('ki-r').className='kv '+(r>tgt2?'rd':'ro');
+    const diff=r-tgt2;
+    document.getElementById('ki-v').textContent=(diff>0?'▲+':'▼')+Math.abs(diff).toFixed(2)+'%p';
+    document.getElementById('ki-v').className='kv '+(diff>0?'rd':'ro');
+  }
+}
+
+function saveEntry(){
+  const date=document.getElementById('f-date').value;
+  if(!date){showToast('날짜를 입력해주세요');return;}
+  const line=document.getElementById('f-line').value||'미입력',author=document.getElementById('f-author').value||'미입력';
+  const target=parseFloat(document.getElementById('f-target').value)||TARGET;
+  const dd=PROCS.map((_,i)=>({prod:parseInt(document.getElementById('p-'+i).value)||0,def:parseInt(document.getElementById('d-'+i).value)||0}));
+  const tP=dd.reduce((s,d)=>s+d.prod,0),tD=dd.reduce((s,d)=>s+d.def,0);
+  const entry={date,line,author,target,deptData:dd,totP:tP,totD:tD,rate:tP?+(tD/tP*100).toFixed(2):0,issues:[...pendingIssues]};
+  const realRecords=records.filter(r=>!sampleRecords.find(s=>s.date===r.date));
+  const idx=realRecords.findIndex(r=>r.date===date);
+  if(idx>=0){realRecords[idx]=entry;}else{realRecords.unshift(entry);}
+  realRecords.sort((a,b)=>b.date.localeCompare(a.date));
+  records=[...realRecords,...sampleRecords.filter(s=>!realRecords.find(r=>r.date===s.date))];
+  records.sort((a,b)=>b.date.localeCompare(a.date));
+  saveToStorage();
+  pendingIssues=[];renderPending();
+  showToast('저장 완료!');renderHist();setTimeout(()=>gotoPage('dash'),600);
+}
+
+function clearForm(){
+  document.getElementById('f-date').value=today.toISOString().slice(0,10);
+  ['f-line','f-author'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-target').value='2';
+  PROCS.forEach((_,i)=>{document.getElementById('p-'+i).value='';document.getElementById('d-'+i).value='';document.getElementById('r-'+i).textContent='—';document.getElementById('r-'+i).className='rc';});
+  ['tp','td_','tr_','ki-p','ki-d','ki-r','ki-v'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='—';});
+  pendingIssues=[];renderPending();
+}
+
+function deleteRecord(date){
+  records=records.filter(r=>r.date!==date);
+  const sr=sampleRecords.find(s=>s.date===date);
+  if(!sr) saveToStorage();
+  renderHist();showToast('삭제했습니다');
+}
+
+function renderHist(){
+  document.getElementById('rcnt').textContent=records.length?`(${records.length}건)`:'';
+  const w=document.getElementById('hist-wrap');
+  const real=records.filter(r=>!sampleRecords.find(s=>s.date===r.date&&s.author===r.author));
+  if(!real.length){w.innerHTML='<div class="empty">직접 입력한 데이터가 없습니다.</div>';return;}
+  let h=`<div style="overflow-x:auto"><table class="ht"><thead><tr><th style="width:90px">날짜</th><th>라인</th><th style="width:60px">생산</th><th style="width:60px">부적합</th><th style="width:58px">불량률</th><th style="width:28px"></th></tr></thead><tbody>`;
+  real.forEach(r=>{
+    const cls=r.rate>r.target*1.5?'rd':r.rate>r.target?'rw':'ro';
+    h+=`<tr><td>${r.date}</td><td>${r.line}</td><td>${r.totP.toLocaleString()}</td><td>${r.totD.toLocaleString()}</td><td style="font-weight:500" class="${cls}">${r.rate}%</td><td><button class="del" onclick="deleteRecord('${r.date}')"><i class="ti ti-x" style="font-size:13px"></i></button></td></tr>`;
+  });
+  h+='</tbody></table></div>';w.innerHTML=h;
+}
+
+function exportCSV(){
+  const real=records.filter(r=>!sampleRecords.find(s=>s.date===r.date&&s.author===r.author));
+  if(!real.length){showToast('직접 입력한 데이터가 없습니다');return;}
+  const hdr='날짜,라인,작성자,총생산,총부적합,부적합률,목표율';
+  const rows=real.map(r=>[r.date,r.line,r.author,r.totP,r.totD,r.rate+'%',r.target+'%'].join(','));
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent([hdr,...rows].join('\n'));
+  a.download='퍼시스_충주공장_공정부적합_'+today.toISOString().slice(0,10)+'.csv';
+  a.click();showToast('CSV 다운로드 완료');
+}
+
+function setDTab(t){dTab=t;dOff=0;document.querySelectorAll('.t2').forEach(e=>e.classList.toggle('on',e.dataset.t===t));renderDash();}
+function dnav(d){const maxOff={day:20,week:16,month:12,year:4}[dTab];dOff=Math.max(0,Math.min(maxOff,dOff+d));renderDash();}
+
+function getWedOf(dt){const d=new Date(dt);const diff=((d.getDay()-3)+7)%7;d.setDate(d.getDate()-diff);return d;}
+function getWedWeekInfo(dt){const wed=getWedOf(dt);const yr=wed.getFullYear(),mo=wed.getMonth();const fw=new Date(yr,mo,1);fw.setDate(1+(((3-fw.getDay())+7)%7));return{month:mo+1,weekNum:Math.round((wed-fw)/(7*86400000))+1};}
+function getWedWeekRange(off){const d=new Date(today);d.setDate(d.getDate()-off*7);const wed=getWedOf(d);const mon=new Date(wed);mon.setDate(wed.getDate()-2);const sun=new Date(wed);sun.setDate(wed.getDate()+4);return{from:mon.toISOString().slice(0,10),to:sun.toISOString().slice(0,10),mon,sun};}
+function getWedWeekLabel(off){const d=new Date(today);d.setDate(d.getDate()-off*7);const i=getWedWeekInfo(d);return `${i.month}월 ${i.weekNum}주`;}
+function getWedWeekPeriodLabel(off){const d=new Date(today);d.setDate(d.getDate()-off*7);const i=getWedWeekInfo(d);const{mon,sun}=getWedWeekRange(off);const fmt=dt=>dt.toLocaleDateString('ko-KR',{month:'short',day:'numeric'});return `${i.month}월 ${i.weekNum}주 (${fmt(mon)}~${fmt(sun)})`;}
+function getPeriodLabel(tab,off){
+  if(tab==='day'){const d=new Date(today);d.setDate(d.getDate()-off);return d.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});}
+  if(tab==='week') return getWedWeekPeriodLabel(off);
+  if(tab==='month'){const d=new Date(today);d.setMonth(d.getMonth()-off);return d.toLocaleDateString('ko-KR',{year:'numeric',month:'long'});}
+  return `${today.getFullYear()-off}년`;
+}
+function getAxisLabel(tab,off){
+  if(tab==='day'){const d=new Date(today);d.setDate(d.getDate()-off);return `${d.getMonth()+1}.${d.getDate()}.`;}
+  if(tab==='week') return getWedWeekLabel(off);
+  if(tab==='month'){const d=new Date(today);d.setMonth(d.getMonth()-off);return `${d.getMonth()+1}월`;}
+  return `${today.getFullYear()-off}년`;
+}
+function getRecordsForPeriod(tab,off){
+  if(tab==='day'){const d=new Date(today);d.setDate(d.getDate()-off);return records.filter(r=>r.date===d.toISOString().slice(0,10));}
+  if(tab==='week'){const{from,to}=getWedWeekRange(off);return records.filter(r=>r.date>=from&&r.date<=to);}
+  if(tab==='month'){const d=new Date(today);d.setMonth(d.getMonth()-off);return records.filter(r=>r.date.startsWith(d.toISOString().slice(0,7)));}
+  return records.filter(r=>r.date.startsWith(String(today.getFullYear()-off)));
+}
+function aggregateRecords(recs){
+  if(!recs.length) return null;
+  const tP=recs.reduce((s,r)=>s+r.totP,0),tD=recs.reduce((s,r)=>s+r.totD,0);
+  const dd=PROCS.map((_,i)=>({prod:recs.reduce((s,r)=>s+(r.deptData[i]?.prod||0),0),def:recs.reduce((s,r)=>s+(r.deptData[i]?.def||0),0)}));
+  return{totP:tP,totD:tD,rate:tP?+(tD/tP*100).toFixed(2):0,deptData:dd,target:recs[0].target||TARGET,issues:recs.flatMap(r=>r.issues||[])};
+}
+
+const ST={day:[3.4,2.8,3.1,1.9,2.2,3.8,2.5],week:[3.2,2.9,3.5,2.4,3.0,1.8,2.7,3.1],month:[2.4,3.1,2.8,3.4,2.6,1.9,2.2,3.0,2.7,3.3,2.5,2.9],year:[3.2,2.8,2.5,2.1]};
+const PR=[3.2,3.8,2.4,2.1,4.1,3.6,2.8,1.9,1.5];
+const SK={day:PROCS.map((_,i)=>({p:Math.round(4870*PW[i]),d:Math.round(4870*PW[i]*PR[i]/100)})),week:PROCS.map((_,i)=>({p:Math.round(24350*PW[i]),d:Math.round(24350*PW[i]*PR[i]/100)})),month:PROCS.map((_,i)=>({p:Math.round(98000*PW[i]),d:Math.round(98000*PW[i]*PR[i]/100)})),year:PROCS.map((_,i)=>({p:Math.round(1160000*PW[i]),d:Math.round(1160000*PW[i]*PR[i]/100)}))};
+const SDI={day:[{type:'r',text:'도장 이물질 혼입 — 노즐 불량 추정'},{type:'y',text:'재단 치수 편차 3일 연속 초과'},{type:'g',text:'원자재 함수율 초과 — 재검사 통과'}],week:[{type:'r',text:'엣지 본딩 불량 — 접착제 온도 설정 점검'},{type:'y',text:'보링 홀 위치 편차 — 지그 마모 의심'}],month:[{type:'r',text:'도장 공정 월 평균 불량률 7.1% — 설비 개선 계획 수립'},{type:'g',text:'조립·출하 2개월 연속 목표 이하 달성'}],year:[{type:'r',text:'도장 공정 연간 불량률 7.2% — 설비 투자 검토'},{type:'y',text:'재단 공정 연간 목표 초과 — 자동화 도입 검토'}]};
+
+function getTrendData(tab,off){
+  const n={day:7,week:8,month:12,year:4}[tab];
+  const labels=[],data=[];
+  for(let i=n-1;i>=0;i--){labels.push(getAxisLabel(tab,off+i));const agg=aggregateRecords(getRecordsForPeriod(tab,off+i));data.push(agg&&agg.totP>0?agg.rate:ST[tab][((n-1-i)+off)%ST[tab].length]);}
+  return{labels,data};
+}
+function getKpi(tab,off){
+  const recs=getRecordsForPeriod(tab,off);const agg=aggregateRecords(recs);
+  if(agg) return{...agg,isReal:true};
+  const sd=SK[tab];const tP=sd.reduce((s,d)=>s+d.p,0),tD=sd.reduce((s,d)=>s+d.d,0);
+  return{totP:tP,totD:tD,rate:+(tD/tP*100).toFixed(2),target:TARGET,deptData:sd.map(d=>({prod:d.p,def:d.d})),issues:SDI[tab],isReal:false};
+}
+
+function renderIssues(issues){
+  const w=document.getElementById('d-issue-list');w.innerHTML='';
+  if(!issues||!issues.length){w.innerHTML='<div class="issue-empty">저장된 이슈가 없습니다.</div>';return;}
+  issues.forEach(iss=>{const t=TAG[iss.type]||TAG.y;const el=document.createElement('div');el.className='issue-item';el.innerHTML=`<div class="issue-dot ${t.dot}"></div><div class="issue-body"><div class="issue-tag ${t.cls}">${t.label}</div><div class="issue-text">${iss.text}</div></div>`;w.appendChild(el);});
+}
+
+function renderDash(){
+  document.getElementById('d-plbl').textContent=getPeriodLabel(dTab,dOff);
+  const kpi=getKpi(dTab,dOff);const tgt=kpi.target||TARGET,diff=+(kpi.rate-tgt).toFixed(2);
+  document.getElementById('sample-badge').style.display=kpi.isReal?'none':'inline-block';
+  document.getElementById('krow-dash').innerHTML=`
+    <div class="kc"><div class="kl">부적합률</div><div class="kv ${kpi.rate>tgt?'rd':'ro'}">${kpi.rate.toFixed(2)}<span style="font-size:12px;font-weight:400">%</span></div><div class="ks">목표 ${tgt}% 대비 ${diff>0?'+':''}${diff}%p</div></div>
+    <div class="kc"><div class="kl">총 부적합</div><div class="kv">${kpi.totD.toLocaleString()}<span style="font-size:11px;font-weight:400"> EA</span></div><div class="ks">생산 ${kpi.totP.toLocaleString()} EA</div></div>
+    <div class="kc"><div class="kl">목표 대비</div><div class="kv ${diff>0?'rd':'ro'}">${diff>0?'▲':'▼'}${Math.abs(diff).toFixed(2)}<span style="font-size:11px">%p</span></div><div class="ks">${kpi.isReal?'실제 데이터':'예시 데이터'}</div></div>
+    <div class="kc"><div class="kl">조치 완료율</div><div class="kv ro">${kpi.isReal?'78':'71'}<span style="font-size:12px;font-weight:400">%</span></div><div class="ks">완료 / 전체 부적합</div></div>`;
+  const tb=document.getElementById('d-dbody');tb.innerHTML='';
+  let tP2=0,tD2=0;
+  kpi.deptData.forEach((dep,i)=>{tP2+=dep.prod;tD2+=dep.def;const r=dep.prod?dep.def/dep.prod*100:0;const cls=r>tgt*1.5?'rd':r>tgt?'rw':'ro';const bc=r>tgt*1.5?'#C00000':r>tgt?'#E26B0A':'#217346';const tr=document.createElement('tr');tr.innerHTML=`<td><div>${PROCS[i]}</div><div class="bw"><div class="bf" style="width:${Math.min(r/8*100,100).toFixed(0)}%;background:${bc}"></div></div></td><td>${dep.prod.toLocaleString()}</td><td>${dep.def.toLocaleString()}</td><td><span class="rc ${cls}">${r.toFixed(1)}%</span></td>`;tb.appendChild(tr);});
+  const totR=tP2?tD2/tP2*100:0;
+  document.getElementById('d-tp').textContent=tP2.toLocaleString();
+  document.getElementById('d-td').textContent=tD2.toLocaleString();
+  const trEl=document.getElementById('d-tr');trEl.textContent=totR.toFixed(2)+'%';trEl.className='rc '+(totR>tgt*1.5?'rd':totR>tgt?'rw':'ro');
+  renderIssues(kpi.issues);
+  document.getElementById('d-chart-title').textContent={day:'7일 부적합률 추이',week:'8주 부적합률 추이',month:'12개월 부적합률 추이',year:'연간 부적합률 추이'}[dTab];
+  const{labels,data}=getTrendData(dTab,dOff);
+  const dMin=Math.min(...data,tgt),dMax=Math.max(...data,tgt),pad=(dMax-dMin)*0.4||0.3;
+  if(chartInst) chartInst.destroy();
+  chartInst=new Chart(document.getElementById('tChart'),{type:'line',data:{labels,datasets:[{label:'부적합률',data,borderColor:'#C00000',backgroundColor:'rgba(192,0,0,0.07)',borderWidth:2,pointRadius:4,pointBackgroundColor:'#C00000',tension:0.35,fill:true},{label:'목표',data:Array(labels.length).fill(tgt),borderColor:'#bbb',borderDash:[4,3],borderWidth:1.5,pointRadius:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)}%`}}},scales:{x:{ticks:{font:{size:10},maxRotation:0,autoSkip:false},grid:{display:false}},y:{min:Math.max(0,+(dMin-pad).toFixed(1)),max:+(dMax+pad).toFixed(1),ticks:{font:{size:10},callback:v=>v.toFixed(1)+'%'},grid:{color:'rgba(0,0,0,0.06)'}}}}}); 
+}
+
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+renderHist();renderDash();
+</script>
+</body>
+</html>
